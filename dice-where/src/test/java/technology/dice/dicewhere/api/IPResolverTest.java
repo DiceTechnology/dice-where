@@ -129,7 +129,9 @@ public class IPResolverTest {
             .build();
     assertNotNull(result.get(MaxmindProviderKey.of()));
     assertTrue(result.get(MaxmindProviderKey.of()).isPresent());
-    assertEquals(expectedBoth, result.get(MaxmindProviderKey.of()).get());
+    assertEquals(
+        IpInformation.builder(expectedBoth).withLeastSpecificDivisionIsoCode("GD").build(),
+        result.get(MaxmindProviderKey.of()).get());
     assertNotNull(result.get(DbIpProviderKey.of()));
     assertTrue(result.get(DbIpProviderKey.of()).isPresent());
     assertEquals(expectedBoth, result.get(DbIpProviderKey.of()).get());
@@ -159,7 +161,11 @@ public class IPResolverTest {
             result -> {
               assertNotNull(result.get(MaxmindProviderKey.of()));
               assertTrue(result.get(MaxmindProviderKey.of()).isPresent());
-              assertEquals(expectedBoth, result.get(MaxmindProviderKey.of()).get());
+              assertEquals(
+                  IpInformation.builder(expectedBoth)
+                      .withLeastSpecificDivisionIsoCode("GD")
+                      .build(),
+                  result.get(MaxmindProviderKey.of()).get());
               assertNotNull(result.get(DbIpProviderKey.of()));
               assertTrue(result.get(DbIpProviderKey.of()).isPresent());
               assertEquals(expectedBoth, result.get(DbIpProviderKey.of()).get());
@@ -284,6 +290,7 @@ public class IPResolverTest {
             .withCityGeonameId("2065740")
             .withCity("Morphett Vale")
             .withLeastSpecificDivision("South Australia")
+            .withLeastSpecificDivisionIsoCode("SA")
             .withPostcode("5162")
             .withStartOfRange(new IP(InetAddresses.forString("1.0.0.0")))
             .withEndOfRange(new IP(InetAddresses.forString("1.0.0.63")))

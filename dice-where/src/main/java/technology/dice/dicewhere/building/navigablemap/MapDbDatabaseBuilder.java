@@ -165,6 +165,7 @@ public class MapDbDatabaseBuilder implements Runnable {
             .setCityGeoNameId(input.getCityGeonameId().orElse(""))
             .setCountryCodeAlpha2(input.getCountryCodeAlpha2())
             .setLeastSpecificDivision(input.getLeastSpecificDivision().orElse(""))
+            .setLeastSpecificDivisionIsoCode(input.getLeastSpecificDivisionIsoCode().orElse(""))
             .setMostSpecificDivision(input.getMostSpecificDivision().orElse(""))
             .setPostcode(input.getPostcode().orElse(""))
             .setStartOfRange(ByteString.copyFrom(input.getStartOfRange().getBytes()))

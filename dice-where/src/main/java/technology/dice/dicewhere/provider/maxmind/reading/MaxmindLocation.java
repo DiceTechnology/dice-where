@@ -9,12 +9,13 @@ package technology.dice.dicewhere.provider.maxmind.reading;
 import java.util.Objects;
 
 public class MaxmindLocation {
-  public static final MaxmindLocation UNKNOWN = new MaxmindLocation("", "ZZ", "", "", "");
+  public static final MaxmindLocation UNKNOWN = new MaxmindLocation("", "ZZ", "", "", "", "");
 
   private final String cityGeonameId;
   private final String countryCodeAlpha2;
   private final String mostSpecificDivision;
   private final String leastSpecificDivision;
+  private final String leastSpecificDivisionIsoCode;
   private final String city;
 
   public MaxmindLocation(
@@ -22,11 +23,13 @@ public class MaxmindLocation {
       String countryCodeAlpha2,
       String mostSpecificDivision,
       String leastSpecificDivision,
+      String leastSpecificDivisionIsoCode,
       String city) {
     this.cityGeonameId = cityGeonameId;
     this.countryCodeAlpha2 = countryCodeAlpha2;
     this.mostSpecificDivision = mostSpecificDivision;
     this.leastSpecificDivision = leastSpecificDivision;
+    this.leastSpecificDivisionIsoCode = leastSpecificDivisionIsoCode;
     this.city = city;
   }
 
@@ -46,6 +49,10 @@ public class MaxmindLocation {
     return leastSpecificDivision;
   }
 
+  public String getLeastSpecificDivisionIsoCode() {
+    return leastSpecificDivisionIsoCode;
+  }
+
   public String getCity() {
     return city;
   }
@@ -63,6 +70,7 @@ public class MaxmindLocation {
         && Objects.equals(countryCodeAlpha2, that.countryCodeAlpha2)
         && Objects.equals(mostSpecificDivision, that.mostSpecificDivision)
         && Objects.equals(leastSpecificDivision, that.leastSpecificDivision)
+        && Objects.equals(leastSpecificDivisionIsoCode, that.leastSpecificDivisionIsoCode)
         && Objects.equals(city, that.city);
   }
 
@@ -70,6 +78,11 @@ public class MaxmindLocation {
   public int hashCode() {
 
     return Objects.hash(
-        cityGeonameId, countryCodeAlpha2, mostSpecificDivision, leastSpecificDivision, city);
+        cityGeonameId,
+        countryCodeAlpha2,
+        mostSpecificDivision,
+        leastSpecificDivision,
+        leastSpecificDivisionIsoCode,
+        city);
   }
 }

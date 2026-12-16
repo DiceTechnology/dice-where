@@ -39,6 +39,8 @@ public class NavigableMapIpDatabase implements IPDatabase {
                         .withCityGeonameId(ipInformationProto.getCityGeoNameId())
                         .withCity(ipInformationProto.getCity())
                         .withLeastSpecificDivision(ipInformationProto.getLeastSpecificDivision())
+                        .withLeastSpecificDivisionIsoCode(
+                            ipInformationProto.getLeastSpecificDivisionIsoCode())
                         .withMostSpecificDivision(ipInformationProto.getMostSpecificDivision())
                         .withPostcode(ipInformationProto.getPostcode())
                         .withStartOfRange(

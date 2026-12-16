@@ -32,10 +32,12 @@ public class MaxmindLocationsParser {
                 if (fieldsIterator.hasNext()) {
                   fieldsIterator.next();
                 }
-                if (fieldsIterator.hasNext()) {
-                  fieldsIterator.next();
+                String leastSpecificDivisionIsoCode =
+                    fieldsIterator.hasNext() ? fieldsIterator.next() : "";
+                if (!fieldsIterator.hasNext()) {
+                  // Country locations file: this column is is_in_european_union, not a subdivision
+                  leastSpecificDivisionIsoCode = "";
                 }
-
                 String leastSpecificDivision =
                     fieldsIterator.hasNext() ? fieldsIterator.next() : "";
                 if (fieldsIterator.hasNext()) {
@@ -48,6 +50,7 @@ public class MaxmindLocationsParser {
                     StringUtils.removeQuotes(countryCode),
                     StringUtils.removeQuotes(mostSpecificDivision),
                     StringUtils.removeQuotes(leastSpecificDivision),
+                    StringUtils.removeQuotes(leastSpecificDivisionIsoCode),
                     StringUtils.removeQuotes(city));
               })
           .collect(Collectors.toMap(MaxmindLocation::getCityGeonameId, e -> e));

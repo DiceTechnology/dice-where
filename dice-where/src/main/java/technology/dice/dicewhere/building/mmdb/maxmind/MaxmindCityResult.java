@@ -61,6 +61,13 @@ public class MaxmindCityResult implements CityResult {
   }
 
   @Override
+  public String leastSpecificDivisionIsoCode() {
+    return (this.subdivisions == null || this.subdivisions.isEmpty())
+        ? null
+        : this.subdivisions.get(0).getIsoCode();
+  }
+
+  @Override
   public String geoNameId() {
     return Optional.ofNullable(city).map(c -> c.geoNameId()).orElse(null);
   }

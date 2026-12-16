@@ -31,11 +31,11 @@ public class MaxmindLocationsParserTest {
     MaxmindLocationsParser parser = new MaxmindLocationsParser();
     Map<String, MaxmindLocation> locations = parser.locations(bufferedReader);
     assertEquals(5, locations.keySet().size());
-    assertEquals(new MaxmindLocation("102358", "SA", "", "", ""), locations.get("102358"));
-    assertEquals(new MaxmindLocation("130758", "IR", "", "", ""), locations.get("130758"));
-    assertEquals(new MaxmindLocation("146669", "CY", "", "", ""), locations.get("146669"));
-    assertEquals(new MaxmindLocation("149590", "TZ", "", "", ""), locations.get("149590"));
-    assertEquals(new MaxmindLocation("163843", "SY", "", "", ""), locations.get("163843"));
+    assertEquals(new MaxmindLocation("102358", "SA", "", "", "", ""), locations.get("102358"));
+    assertEquals(new MaxmindLocation("130758", "IR", "", "", "", ""), locations.get("130758"));
+    assertEquals(new MaxmindLocation("146669", "CY", "", "", "", ""), locations.get("146669"));
+    assertEquals(new MaxmindLocation("149590", "TZ", "", "", "", ""), locations.get("149590"));
+    assertEquals(new MaxmindLocation("163843", "SY", "", "", "", ""), locations.get("163843"));
   }
 
   @Test
@@ -52,18 +52,19 @@ public class MaxmindLocationsParserTest {
     Map<String, MaxmindLocation> locations = parser.locations(bufferedReader);
     assertEquals(5, locations.keySet().size());
     assertEquals(
-        new MaxmindLocation("53654", "SO", "", "Banaadir", "Mogadishu"), locations.get("53654"));
+        new MaxmindLocation("53654", "SO", "", "Banaadir", "BN", "Mogadishu"),
+        locations.get("53654"));
     assertEquals(
-        new MaxmindLocation("256626", "GR", "Euboea", "Central Greece", "Nea Artaki"),
+        new MaxmindLocation("256626", "GR", "Euboea", "Central Greece", "H", "Nea Artaki"),
         locations.get("256626"));
     assertEquals(
-        new MaxmindLocation("2633465", "GB", "East Sussex", "England", "Wych Cross"),
+        new MaxmindLocation("2633465", "GB", "East Sussex", "England", "ENG", "Wych Cross"),
         locations.get("2633465"));
     assertEquals(
-        new MaxmindLocation("482390", "RU", "", "Leningradskaya Oblast'", "Tolmachevo"),
+        new MaxmindLocation("482390", "RU", "", "Leningradskaya Oblast'", "LEN", "Tolmachevo"),
         locations.get("482390"));
     assertEquals(
-        new MaxmindLocation("655081", "FI", "", "Satakunta", "Kaasmarkku"),
+        new MaxmindLocation("655081", "FI", "", "Satakunta", "17", "Kaasmarkku"),
         locations.get("655081"));
   }
 }
