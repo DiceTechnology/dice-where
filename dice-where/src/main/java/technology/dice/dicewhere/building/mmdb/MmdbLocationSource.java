@@ -83,6 +83,11 @@ public abstract class MmdbLocationSource implements LocationSource {
       ipInformationBuilder.withLeastSpecificDivision(cityResponse.leastSpecificDivision());
     }
 
+    if (cityResponse.leastSpecificDivisionIsoCode() != null) {
+      ipInformationBuilder.withLeastSpecificDivisionIsoCode(
+          cityResponse.leastSpecificDivisionIsoCode());
+    }
+
     if (cityResponse.mostSpecificDivision() != null) {
       ipInformationBuilder.withMostSpecificDivision(cityResponse.mostSpecificDivision());
     }

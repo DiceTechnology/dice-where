@@ -93,6 +93,8 @@ public class MaxmindLineParser extends LineParser {
           .withCityGeonameId(StringUtils.removeQuotes(geonameId))
           .withCity(StringUtils.removeQuotes(loc.getCity()))
           .withLeastSpecificDivision(StringUtils.removeQuotes(loc.getLeastSpecificDivision()))
+          .withLeastSpecificDivisionIsoCode(
+              StringUtils.removeQuotes(loc.getLeastSpecificDivisionIsoCode()))
           .withMostSpecificDivision(StringUtils.removeQuotes(loc.getMostSpecificDivision()))
           .withPostcode(StringUtils.removeQuotes(postcode))
           .withStartOfRange(new IP(rangeStart.getBytes()))

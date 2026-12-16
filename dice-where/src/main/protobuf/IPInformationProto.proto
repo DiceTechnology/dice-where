@@ -15,4 +15,5 @@ message IpInformationProto {
   bytes endOfRange = 8;
   string originalLine = 9;
   ThreeStateValue isVpn = 10;
+  string leastSpecificDivisionIsoCode = 11;
 }

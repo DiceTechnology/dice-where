@@ -45,9 +45,12 @@ public class MaxmindLineParserTest {
     locationNames =
         ImmutableMap.<String, MaxmindLocation>builder()
             .put(
-                "2634096", new MaxmindLocation("2634096", "GB", "Cumbria", "England", "Whitehaven"))
-            .put("3372745", new MaxmindLocation("3372745", "PT", "", "Azores", "Rabo De Peixe"))
-            .put("3372741", new MaxmindLocation("3372741", "BG", "", "Varna", "Varna"))
+                "2634096",
+                new MaxmindLocation("2634096", "GB", "Cumbria", "England", "ENG", "Whitehaven"))
+            .put(
+                "3372745",
+                new MaxmindLocation("3372745", "PT", "", "Azores", "20", "Rabo De Peixe"))
+            .put("3372741", new MaxmindLocation("3372741", "BG", "", "Varna", "03", "Varna"))
             .build();
   }
 
@@ -69,6 +72,7 @@ public class MaxmindLineParserTest {
                 .withCityGeonameId("3372745")
                 .withCity("Rabo De Peixe")
                 .withLeastSpecificDivision("Azores")
+                .withLeastSpecificDivisionIsoCode("20")
                 .withMostSpecificDivision("")
                 .withPostcode("9600-082")
                 .withStartOfRange(new IP(InetAddresses.forString("78.29.134.0")))
@@ -95,6 +99,7 @@ public class MaxmindLineParserTest {
                 .withCityGeonameId("3372745")
                 .withCity("Rabo De Peixe")
                 .withLeastSpecificDivision("Azores")
+                .withLeastSpecificDivisionIsoCode("20")
                 .withMostSpecificDivision("")
                 .withPostcode("9600-082")
                 .withStartOfRange(new IP(InetAddresses.forString("78.29.134.0")))
@@ -151,6 +156,7 @@ public class MaxmindLineParserTest {
                 .withCityGeonameId("2634096")
                 .withCity("Whitehaven")
                 .withLeastSpecificDivision("England")
+                .withLeastSpecificDivisionIsoCode("ENG")
                 .withMostSpecificDivision("Cumbria")
                 .withPostcode("CA28")
                 .withStartOfRange(new IP(InetAddresses.forString("2a02:c7f:6a02:0:0:0:0:0")))
@@ -205,6 +211,7 @@ public class MaxmindLineParserTest {
                 .withCityGeonameId("2634096")
                 .withCity("Whitehaven")
                 .withLeastSpecificDivision("England")
+                .withLeastSpecificDivisionIsoCode("ENG")
                 .withMostSpecificDivision("Cumbria")
                 .withPostcode("CA28")
                 .withStartOfRange(new IP(InetAddresses.forString("2a02:c7f:6a02:0:0:0:0:0")))

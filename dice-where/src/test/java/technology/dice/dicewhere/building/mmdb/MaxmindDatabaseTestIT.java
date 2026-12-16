@@ -104,6 +104,7 @@ public class MaxmindDatabaseTestIT {
             .isVpn(Optional.empty())
             .withMostSpecificDivision("Lisbon")
             .withLeastSpecificDivision("Lisbon")
+            .withLeastSpecificDivisionIsoCode("11")
             .withStartOfRange(ipToLookup)
             .withEndOfRange(ipToLookup)
             .build();
@@ -133,6 +134,7 @@ public class MaxmindDatabaseTestIT {
             .withCity("Lisbon")
             .withMostSpecificDivision("Lisbon")
             .withLeastSpecificDivision("Lisbon")
+            .withLeastSpecificDivisionIsoCode("11")
             .withStartOfRange(ipToLookup)
             .withEndOfRange(ipToLookup)
             .build();

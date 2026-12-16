@@ -21,6 +21,7 @@ public class IpInformation {
   private final String cityGeonameId;
   private final String city;
   private final String leastSpecificDivision;
+  private final String leastSpecificDivisionIsoCode;
   private final String mostSpecificDivision;
   private final String postcode;
   private final Boolean isVpn;
@@ -36,6 +37,9 @@ public class IpInformation {
    *     is passed
    * @param leastSpecificDivision the least specific administrative division of this location. This
    *     field will be Optional.empty() if an empty string is passed
+   * @param leastSpecificDivisionIsoCode the provider's ISO 3166-2 subdivision code of the least
+   *     specific division, without the country prefix (e.g. QC). This field will be
+   *     Optional.empty() if an empty string is passed
    * @param mostSpecificDivision the most specific administrative division of this location. This
    *     field will be Optional.empty() if an empty string is passed
    * @param postcode the postcode of this location. This field will be Optional.empty() if an empty
@@ -50,6 +54,7 @@ public class IpInformation {
       @Nullable String cityGeonameId,
       @Nullable String city,
       @Nullable String leastSpecificDivision,
+      @Nullable String leastSpecificDivisionIsoCode,
       @Nullable String mostSpecificDivision,
       @Nullable String postcode,
       @Nonnull IP startOfRange,
@@ -61,6 +66,7 @@ public class IpInformation {
     this.cityGeonameId = cityGeonameId;
     this.city = city;
     this.leastSpecificDivision = leastSpecificDivision;
+    this.leastSpecificDivisionIsoCode = leastSpecificDivisionIsoCode;
     this.mostSpecificDivision = mostSpecificDivision;
     this.postcode = postcode;
     this.startOfRange = Objects.requireNonNull(startOfRange);
@@ -84,6 +90,10 @@ public class IpInformation {
 
   public Optional<String> getLeastSpecificDivision() {
     return StringUtils.nonEmptyString(leastSpecificDivision);
+  }
+
+  public Optional<String> getLeastSpecificDivisionIsoCode() {
+    return StringUtils.nonEmptyString(leastSpecificDivisionIsoCode);
   }
 
   public Optional<String> getMostSpecificDivision() {
@@ -128,6 +138,7 @@ public class IpInformation {
         && Objects.equals(getCityGeonameId(), that.getCityGeonameId())
         && Objects.equals(getCity(), that.getCity())
         && Objects.equals(getLeastSpecificDivision(), that.getLeastSpecificDivision())
+        && Objects.equals(getLeastSpecificDivisionIsoCode(), that.getLeastSpecificDivisionIsoCode())
         && Objects.equals(getMostSpecificDivision(), that.getMostSpecificDivision())
         && Objects.equals(getPostcode(), that.getPostcode())
         && Objects.equals(getStartOfRange(), that.getStartOfRange())
@@ -143,6 +154,7 @@ public class IpInformation {
         cityGeonameId,
         city,
         leastSpecificDivision,
+        leastSpecificDivisionIsoCode,
         mostSpecificDivision,
         postcode,
         startOfRange,
@@ -167,6 +179,9 @@ public class IpInformation {
         + '\''
         + ", leastSpecificDivision='"
         + leastSpecificDivision
+        + '\''
+        + ", leastSpecificDivisionIsoCode='"
+        + leastSpecificDivisionIsoCode
         + '\''
         + ", mostSpecificDivision='"
         + mostSpecificDivision
@@ -195,6 +210,7 @@ public class IpInformation {
         .withCityGeonameId(info.getCityGeonameId().orElse(null))
         .withCity(info.getCity().orElse(null))
         .withLeastSpecificDivision(info.getLeastSpecificDivision().orElse(null))
+        .withLeastSpecificDivisionIsoCode(info.getLeastSpecificDivisionIsoCode().orElse(null))
         .withPostcode(info.getPostcode().orElse(null))
         .withMostSpecificDivision(info.getMostSpecificDivision().orElse(null))
         .withOriginalLine(info.getOriginalLine().orElse(null))
@@ -207,6 +223,7 @@ public class IpInformation {
     private String cityGeonameId;
     private String city;
     private String leastSpecificDivision;
+    private String leastSpecificDivisionIsoCode;
     private String mostSpecificDivision;
     private String postcode;
     private IP startOfRange;
@@ -234,6 +251,11 @@ public class IpInformation {
 
     public Builder withLeastSpecificDivision(String leastSpecificDivision) {
       this.leastSpecificDivision = leastSpecificDivision;
+      return this;
+    }
+
+    public Builder withLeastSpecificDivisionIsoCode(String leastSpecificDivisionIsoCode) {
+      this.leastSpecificDivisionIsoCode = leastSpecificDivisionIsoCode;
       return this;
     }
 
@@ -288,6 +310,7 @@ public class IpInformation {
           cityGeonameId,
           city,
           leastSpecificDivision,
+          leastSpecificDivisionIsoCode,
           mostSpecificDivision,
           postcode,
           Objects.requireNonNull(startOfRange),

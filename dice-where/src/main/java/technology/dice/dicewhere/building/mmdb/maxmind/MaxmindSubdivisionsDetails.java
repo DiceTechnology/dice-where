@@ -8,10 +8,18 @@ import java.util.Optional;
 public class MaxmindSubdivisionsDetails {
 
   private final Map<String, String> names;
+  private final String isoCode;
 
   @MaxMindDbConstructor
-  public MaxmindSubdivisionsDetails(@MaxMindDbParameter(name = "names") Map<String, String> names) {
+  public MaxmindSubdivisionsDetails(
+      @MaxMindDbParameter(name = "names") Map<String, String> names,
+      @MaxMindDbParameter(name = "iso_code") String isoCode) {
     this.names = names;
+    this.isoCode = isoCode;
+  }
+
+  public String getIsoCode() {
+    return this.isoCode;
   }
 
   public String name(String locale) {

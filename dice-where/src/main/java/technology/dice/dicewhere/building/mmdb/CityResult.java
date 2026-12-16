@@ -11,5 +11,7 @@ public interface CityResult {
 
   String leastSpecificDivision();
 
+  String leastSpecificDivisionIsoCode();
+
   String geoNameId();
 }

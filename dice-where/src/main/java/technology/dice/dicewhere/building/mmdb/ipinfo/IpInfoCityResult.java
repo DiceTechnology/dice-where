@@ -51,6 +51,11 @@ public class IpInfoCityResult implements CityResult {
   }
 
   @Override
+  public String leastSpecificDivisionIsoCode() {
+    return null;
+  }
+
+  @Override
   public String geoNameId() {
     return geonameId;
   }
